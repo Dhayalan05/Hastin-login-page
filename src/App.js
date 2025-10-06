@@ -5,7 +5,9 @@ import Login from './Components/Login_File/Login';
 import { ToastContainer } from 'react-toastify';
 import AccessCodeModal from './Components/Login_File/AccessCode';
 import Loader from './Components/Loader_File/Loader';
-import VendorDashboard from './Components/Vendor_File/VendorTable';
+import ContainerList from './Components/Countainer_File/CountainerTable';
+import CountainerForm from './Components/Countainer_File/CountainerForm';
+
 
 
 function App() {
@@ -15,7 +17,8 @@ function App() {
         <Route path='/' element={<Login/>} />
          <Route path='/access' element={<AccessCodeModal />} />
           <Route path='/loader' element={<Loader/>} />
-           <Route path='/Vendor' element={<VendorDashboard/>}/>
+           <Route path='/vendor' element={<ContainerList/>}/>
+           <Route  path='/Form' element={<CountainerForm/>}/>
        </Routes>
        <ToastContainer position="top-right" autoClose={3000}  theme="colored"  hideProgressBar={false}/>
         </BrowserRouter>

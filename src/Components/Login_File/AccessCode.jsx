@@ -76,7 +76,7 @@ const AccessCodeModal = ({ isOpen, onClose }) => {
     </div>
 
     <button
-      className={`btn btn-primary   btn w-100 ${showResend ? 'btn-resend' : 'btn-submit'}`}
+      className={`btn btn-danger   btn w-100 ${showResend ? 'btn-resend' : 'btn-submit'}`}
       onClick={showResend ? handleResend : handleSubmit}
       disabled={loading}
     >

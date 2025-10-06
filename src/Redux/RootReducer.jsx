@@ -1,13 +1,11 @@
 
 import { combineReducers } from '@reduxjs/toolkit';
 import userReducer from './Reducer_Flie/UserReducer';
-import VendorReducer from './Reducer_Flie/VendorReducer';
-
+import containerReducer from './Reducer_Flie/CountainerReducer';
 
 const rootReducer = combineReducers({
   user: userReducer,
-  vendor: VendorReducer
-
+  container : containerReducer,
 });
 
 
