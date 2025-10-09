@@ -2,6 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { accesscodeRequest, resendOtpRequest , clearAccessCodeData } from '../../Redux/Action_File/Action';
 import './AccessCode.css';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+
 
 const AccessCodeModal = ({ isOpen, onClose }) => {
   const dispatch = useDispatch();
@@ -29,13 +32,24 @@ const AccessCodeModal = ({ isOpen, onClose }) => {
     } else {
       setShowResend(true);
     dispatch(clearAccessCodeData());
-
     }}, [countdown, isOpen, dispatch]);
+
+    useEffect(() => {
+  if (accessCodeStatus?.data?.message) {
+    toast.success(accessCodeStatus.data.message);
+  }
+  if (error) {
+    toast.error(error);
+  }
+}, [accessCodeStatus, error]);
+
 
   const handleSubmit = () => {
     if (finalOpaque && finalAccessCode) {
       dispatch(accesscodeRequest({ opaque: finalOpaque, accessCode: Number(finalAccessCode) }));
+    toast.info('OTP submitted successfully!'); 
     }
+
   };
 
   const handleResend = () => {
@@ -99,6 +113,7 @@ const AccessCodeModal = ({ isOpen, onClose }) => {
       <div className="alert alert-danger mt-3 text-center">{error}</div>
     )}
   </div>
+  <ToastContainer/>
 </div>
 
     </>
